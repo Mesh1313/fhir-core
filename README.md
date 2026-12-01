@@ -50,6 +50,7 @@ Use `127.0.0.1` rather than `localhost`, and make sure nothing else uses the por
 |---|---|
 | `web/` | Patient viewer: React + TypeScript on Vite. Talks to HAPI through Vite's `/fhir` dev proxy, so there is no backend and no CORS setup. |
 | `web/src/fhir.ts` | Data layer: `get`, `listPatients`, `getEverything` (follows `$everything` paging, groups resources by type). |
+| `web/src/summarize.ts` | Rule-based one-line summaries per resource type (`summarize`) and for the whole patient (`summarizePatient`). |
 | `scripts/seed.ts` | `bun run seed [count]`: generates patients (default 20), saves them to `fixtures/patients/` and loads them. Fixed seeds, so reruns update the same patients. |
 | `scripts/toTransaction.ts` | Turns a generated bundle into a transaction that PUTs each resource at its own id, so references stay valid. |
 | `scripts/summary.ts` | `bun scripts/summary.ts <patient-id>`: prints a short text summary of a patient. |
@@ -70,4 +71,4 @@ Use `127.0.0.1` rather than `localhost`, and make sure nothing else uses the por
 
 ## Status
 
-The web app is in progress. The server setup, test data, data layer and UI (phases 0 to 3) are done: a patient list, and a patient page with one table per resource type and the raw JSON of each resource. Per-section summaries (phase 4) are next. See [IMPLEMENTATION.md](IMPLEMENTATION.md).
+The web app is in progress. The server setup, test data, data layer, UI and summaries (phases 0 to 4) are done: a patient list, and a patient page with a one-line patient summary, then one section per resource type with a one-line summary, a table and the raw JSON of each resource. Final touches and docs (phase 5) are next. See [IMPLEMENTATION.md](IMPLEMENTATION.md).

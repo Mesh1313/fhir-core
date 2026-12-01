@@ -1,9 +1,10 @@
 import { useCallback } from 'react'
 import { address, age, formatDate, humanName } from './display'
 import ErrorBox from './ErrorBox'
-import { FhirError, getEverything } from './fhir'
+import { FhirError, getEverything, type ResourcesByType } from './fhir'
 import Link from './Link'
 import ResourceSection from './ResourceSection'
+import { summarizePatient } from './summarize'
 import { useAsync } from './useAsync'
 
 // Clinical types come first, in this order; any other type follows alphabetically.
@@ -47,7 +48,7 @@ export default function PatientPage({ id }: { id: string }) {
       )}
       {data && patient && (
         <>
-          <PatientHeader patient={patient} />
+          <PatientHeader patient={patient} data={data} />
           {types.length === 0 && <p className="box">No data for this patient.</p>}
           {types.map((type) => (
             <ResourceSection key={type} type={type} resources={data[type]} />
@@ -58,7 +59,8 @@ export default function PatientPage({ id }: { id: string }) {
   )
 }
 
-function PatientHeader({ patient }: { patient: fhir4.Patient }) {
+function PatientHeader({ patient, data }: { patient: fhir4.Patient; data: ResourcesByType }) {
+  const summary = summarizePatient(data)
   const years = age(patient.birthDate)
   const born = formatDate(patient.birthDate)
   const telecom = (system: string) => patient.telecom?.find((t) => t.system === system)?.value
@@ -77,6 +79,7 @@ function PatientHeader({ patient }: { patient: fhir4.Patient }) {
   return (
     <header className="card">
       <h1>{humanName(patient.name) || '(no name)'}</h1>
+      {summary && <p className="summary-line">{summary}</p>}
       <dl>
         {facts
           .filter(([, value]) => value)

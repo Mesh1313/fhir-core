@@ -106,3 +106,8 @@ summary h2 {
 .count {
   opacity: 0.7;
 }
+
+.summary-line {
+  margin: 4px 0 12px;
+  opacity: 0.85;
+}

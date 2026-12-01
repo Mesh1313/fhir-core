@@ -44,7 +44,7 @@ A web interface to view a patient and all of their data, with a short summary fo
 **Done when:** every patient on the server can be clicked through.
 
 ### Phase 4: Summaries (`web/src/summarize.ts`)
-- [ ] `summarize(type, resources[]): string`
+- [x] `summarize(type, resources[]): string`
   - Condition: "3 conditions, 3 active: Hypertension, Type 2 diabetes mellitus…"
   - Observation: latest value per code, e.g. "Systolic BP 128 mmHg (2024-05-01), HbA1c 6.8%"
   - MedicationStatement: active medications and count
@@ -52,7 +52,7 @@ A web interface to view a patient and all of their data, with a short summary fo
   - DiagnosticReport: count, latest report name, date and status
   - Encounter: count, date range, and type and status of the most recent one
   - Fallback: "N resources" plus a few display names
-- [ ] One summary line for the whole patient at the top of the page.
+- [x] One summary line for the whole patient at the top of the page.
 
 **Done when:** every section has a one-line summary above its table.
 

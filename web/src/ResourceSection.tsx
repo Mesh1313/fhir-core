@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react'
 import { tableFor } from './columns'
+import { summarize } from './summarize'
 
 export default function ResourceSection({ type, resources }: { type: string; resources: fhir4.Resource[] }) {
   const [openJson, setOpenJson] = useState<ReadonlySet<fhir4.Resource>>(new Set())
@@ -19,6 +20,7 @@ export default function ResourceSection({ type, resources }: { type: string; res
       <summary>
         <h2>{type}</h2> <span className="count">({resources.length})</span>
       </summary>
+      <p className="summary-line">{summarize(type, resources)}</p>
       <div className="table-scroll">
         <table>
           <thead>
