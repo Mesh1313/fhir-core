@@ -1,0 +1,23 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "fhir_core",
+      "devDependencies": {
+        "@types/fhir": "^0.0.44",
+        "fhir-test-data": "0.3.0",
+      },
+    },
+  },
+  "packages": {
+    "@types/fhir": ["@types/fhir@0.0.44", "", {}, "sha512-RhqRUNcUFeQSbEK9cOEYQ98sfsUFFRCUKbgozHvryiUfEAPiXuhgk2wqYV3MoD1T1qHp0gztrHDywU68bN7KYQ=="],
+
+    "argparse": ["argparse@2.0.1", "", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
+
+    "commander": ["commander@15.1.0", "", {}, "sha512-cgnQ88TRrWcC7pVq46RzJVRMktu3W2RcbnoidnfBsl1bmDCBwJS/udcIZpKoCrbAYYaCqsz1yZCVIgbIaU3ddQ=="],
+
+    "fhir-test-data": ["fhir-test-data@0.3.0", "", { "dependencies": { "commander": "^15.0.0", "js-yaml": "^4.1.1" }, "bin": { "fhir-test-data": "dist/cli/index.js" } }, "sha512-s0Q1dZPVNtSOvQSkXg2Ir8otfziycGCpl2X/qCYYp8SZXxogjv5ZNHSoLxb8zxwrrUl8Sa0fshMY5ao7Lxh9Lw=="],
+
+    "js-yaml": ["js-yaml@4.3.2", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "js-yaml": "bin/js-yaml.js" } }, "sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA=="],
+  }
+}

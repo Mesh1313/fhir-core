@@ -1,0 +1,649 @@
+{
+  "resourceType": "Bundle",
+  "id": "00000000-7a7f-48c0-ae6f-00000000b38b",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-7a76-4b94-b103-000000006b4d",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "00000000-7a76-4b94-b103-000000006b4d",
+        "identifier": [
+          {
+            "system": "http://hospital.example.org/fhir/mrn",
+            "value": "JS978147"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Lopez",
+            "given": [
+              "Ashley"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 674-9577",
+            "use": "home"
+          },
+          {
+            "system": "email",
+            "value": "ashley.lopez@example.com",
+            "use": "home"
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1982-12-17",
+        "address": [
+          {
+            "use": "home",
+            "line": [
+              "6030 Hillcrest Avenue"
+            ],
+            "city": "Austin",
+            "postalCode": "62407",
+            "country": "US",
+            "state": "TX"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US"
+                }
+              ]
+            }
+          }
+        ],
+        "managingOrganization": {
+          "reference": "urn:uuid:00000000-37be-40b9-a09b-0000000012c6"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-37be-40b9-a09b-0000000012c6",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "00000000-37be-40b9-a09b-0000000012c6",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "0712482591"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "Royal Springfield Hospital",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(331) 402-3654",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "1123 Stonebridge Road"
+            ],
+            "city": "Charlotte",
+            "postalCode": "83289",
+            "country": "US",
+            "state": "NC"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/00000000-37be-40b9-a09b-0000000012c6"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-a956-436c-b94e-00000000f366",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "00000000-a956-436c-b94e-00000000f366",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "7267747377"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Lewis",
+            "given": [
+              "Shirley"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "shirley.lewis@example-practice.com",
+            "use": "work"
+          }
+        ],
+        "gender": "female",
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/00000000-a956-436c-b94e-00000000f366"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-f124-453b-98fa-0000000019db",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "00000000-f124-453b-98fa-0000000019db",
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/00000000-a956-436c-b94e-00000000f366"
+        },
+        "organization": {
+          "reference": "Organization/00000000-37be-40b9-a09b-0000000012c6"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/practitioner-role",
+                "code": "doctor",
+                "display": "Doctor"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "394576009",
+                "display": "Accident and Emergency"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/00000000-f124-453b-98fa-0000000019db"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-6a61-4112-b441-00000000b1b4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-6a61-4112-b441-00000000b1b4",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2708-6",
+              "display": "Oxygen saturation"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "effectiveDateTime": "2023-09-25T09:59:38+00:00",
+        "valueQuantity": {
+          "value": 94,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:00000000-a956-436c-b94e-00000000f366"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-6a61-4112-b441-00000000b1b4"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-e9ab-4a41-a565-000000009620",
+      "resource": {
+        "resourceType": "AllergyIntolerance",
+        "id": "00000000-e9ab-4a41-a565-000000009620",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "type": "allergy",
+        "category": [
+          "medication"
+        ],
+        "criticality": "unable-to-assess",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "416098002",
+              "display": "Allergy to drug"
+            }
+          ]
+        },
+        "patient": {
+          "reference": "urn:uuid:00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "recordedDate": "2016-03-26"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "AllergyIntolerance/00000000-e9ab-4a41-a565-000000009620"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-b995-45a5-92e5-0000000004ad",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "00000000-b995-45a5-92e5-0000000004ad",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "code": "41493",
+              "display": "Tramadol"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "effectivePeriod": {
+          "start": "2018-07-28"
+        },
+        "dosage": [
+          {
+            "text": "50 mg as needed"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/00000000-b995-45a5-92e5-0000000004ad"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "00000000-f4fa-4825-8e1f-000000007ac0",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "69896004",
+              "display": "Rheumatoid arthritis"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "onsetDateTime": "2022-07-23"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/00000000-f4fa-4825-8e1f-000000007ac0"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "00000000-1f50-4bd5-9225-00000000ed28",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "197480006",
+              "display": "Anxiety disorder"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "onsetDateTime": "2018-03-17"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/00000000-1f50-4bd5-9225-00000000ed28"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-3751-4ae8-9c86-0000000075fb",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8287-5",
+              "display": "Head circumference"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "effectiveDateTime": "2024-02-04T14:43:59+00:00",
+        "valueQuantity": {
+          "value": 50,
+          "unit": "cm",
+          "system": "http://unitsofmeasure.org",
+          "code": "cm"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-3751-4ae8-9c86-0000000075fb"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-6773-4932-b3b0-00000000d40e",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "effectiveDateTime": "2021-03-26T10:51:52+00:00",
+        "valueQuantity": {
+          "value": 37.7,
+          "unit": "degrees Celsius",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-6773-4932-b3b0-00000000d40e"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-55e2-4e02-bc42-000000008c6a",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        },
+        "effectiveDateTime": "2020-10-04T21:37:44+00:00",
+        "valueQuantity": {
+          "value": 135,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-55e2-4e02-bc42-000000008c6a"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "00000000-d0e7-4aef-856b-00000000c2be",
+        "status": "onleave",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "SS",
+          "display": "short stay"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "11429006",
+                "display": "Consultation"
+              }
+            ],
+            "text": "Consultation"
+          }
+        ],
+        "period": {
+          "start": "2023-04-10T12:10:14+00:00"
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/00000000-d0e7-4aef-856b-00000000c2be"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "00000000-8f21-40d0-858c-000000002557",
+        "status": "cancelled",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "NONAC",
+          "display": "inpatient non-acute"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "76464004",
+                "display": "Hospital admission procedure"
+              }
+            ],
+            "text": "Hospital admission procedure"
+          }
+        ],
+        "period": {
+          "start": "2020-10-30T02:03:06+00:00",
+          "end": "2020-11-20T19:35:50+00:00"
+        },
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/00000000-8f21-40d0-858c-000000002557"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "00000000-8bc1-4648-9e4b-0000000075f4",
+        "status": "preliminary",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "24558-9",
+              "display": "CT Chest"
+            }
+          ],
+          "text": "CT Chest"
+        },
+        "effectiveDateTime": "2023-03-22T06:40:18+00:00",
+        "subject": {
+          "reference": "Patient/00000000-7a76-4b94-b103-000000006b4d"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/00000000-8bc1-4648-9e4b-0000000075f4"
+      }
+    }
+  ]
+}

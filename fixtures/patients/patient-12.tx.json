@@ -1,0 +1,691 @@
+{
+  "resourceType": "Bundle",
+  "id": "00000000-fb1c-4680-afd9-00000000444c",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:00000000-3c55-413d-9203-00000000dd00",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "00000000-3c55-413d-9203-00000000dd00",
+        "identifier": [
+          {
+            "system": "http://hospital.example.org/fhir/mrn",
+            "value": "YV123925"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Thompson",
+            "given": [
+              "Brian"
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(555) 698-1820",
+            "use": "home"
+          },
+          {
+            "system": "email",
+            "value": "brian.thompson@example.com",
+            "use": "home"
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1985-08-17",
+        "address": [
+          {
+            "use": "home",
+            "line": [
+              "2859 Maple Avenue"
+            ],
+            "city": "Tucson",
+            "postalCode": "69766",
+            "country": "US",
+            "state": "AZ"
+          }
+        ],
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en-US"
+                }
+              ]
+            }
+          }
+        ],
+        "managingOrganization": {
+          "reference": "urn:uuid:00000000-dbc6-4846-bb5c-000000000d19"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Patient/00000000-3c55-413d-9203-00000000dd00"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-dbc6-4846-bb5c-000000000d19",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "00000000-dbc6-4846-bb5c-000000000d19",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "2493236865"
+          }
+        ],
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/organization-type",
+                "code": "prov",
+                "display": "Healthcare Provider"
+              }
+            ]
+          }
+        ],
+        "name": "University Phoenix Medical Center",
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "(993) 876-9671",
+            "use": "work"
+          }
+        ],
+        "address": [
+          {
+            "use": "work",
+            "line": [
+              "2806 Maple Avenue"
+            ],
+            "city": "Albuquerque",
+            "postalCode": "15225",
+            "country": "US",
+            "state": "NM"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Organization/00000000-dbc6-4846-bb5c-000000000d19"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-9445-442d-987f-00000000e098",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "00000000-9445-442d-987f-00000000e098",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1522873607"
+          }
+        ],
+        "name": [
+          {
+            "use": "official",
+            "family": "Martinez",
+            "given": [
+              "Thomas"
+            ],
+            "prefix": [
+              "Dr."
+            ]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "email",
+            "value": "thomas.martinez@example-practice.com",
+            "use": "work"
+          }
+        ],
+        "gender": "male",
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Practitioner/00000000-9445-442d-987f-00000000e098"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-65e4-49ba-b3d3-000000003a43",
+      "resource": {
+        "resourceType": "PractitionerRole",
+        "id": "00000000-65e4-49ba-b3d3-000000003a43",
+        "active": true,
+        "practitioner": {
+          "reference": "Practitioner/00000000-9445-442d-987f-00000000e098"
+        },
+        "organization": {
+          "reference": "Organization/00000000-dbc6-4846-bb5c-000000000d19"
+        },
+        "code": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/practitioner-role",
+                "code": "researcher",
+                "display": "Researcher"
+              }
+            ]
+          }
+        ],
+        "specialty": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "394609007",
+                "display": "General surgery"
+              }
+            ]
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "PractitionerRole/00000000-65e4-49ba-b3d3-000000003a43"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-496c-488e-99d2-0000000071c9",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-496c-488e-99d2-0000000071c9",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectiveDateTime": "2023-05-20T13:03:20+00:00",
+        "valueQuantity": {
+          "value": 124,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:00000000-9445-442d-987f-00000000e098"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-496c-488e-99d2-0000000071c9"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-52ca-404e-b3b6-000000004494",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-52ca-404e-b3b6-000000004494",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2823-3",
+              "display": "Potassium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectiveDateTime": "2025-08-14T13:25:28+00:00",
+        "valueQuantity": {
+          "value": 3.8,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        },
+        "performer": [
+          {
+            "reference": "urn:uuid:00000000-9445-442d-987f-00000000e098"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-52ca-404e-b3b6-000000004494"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-f9da-4f10-87cc-00000000cb0a",
+      "resource": {
+        "resourceType": "Condition",
+        "id": "00000000-f9da-4f10-87cc-00000000cb0a",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "414916001",
+              "display": "Obesity"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-3c55-413d-9203-00000000dd00"
+        },
+        "onsetDateTime": "2018-07-05"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/00000000-f9da-4f10-87cc-00000000cb0a"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:00000000-bba9-4b18-a2fa-0000000076f6",
+      "resource": {
+        "resourceType": "MedicationStatement",
+        "id": "00000000-bba9-4b18-a2fa-0000000076f6",
+        "status": "active",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "372594008",
+              "display": "Sertraline"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectivePeriod": {
+          "start": "2021-02-17"
+        },
+        "dosage": [
+          {
+            "text": "50 mg daily"
+          }
+        ]
+      },
+      "request": {
+        "method": "PUT",
+        "url": "MedicationStatement/00000000-bba9-4b18-a2fa-0000000076f6"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "00000000-988e-44bb-8ac0-000000005e43",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "84114007",
+              "display": "Heart failure"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        },
+        "onsetDateTime": "2022-07-08"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/00000000-988e-44bb-8ac0-000000005e43"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "00000000-7108-41da-877a-000000000d25",
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active",
+              "display": "Active"
+            }
+          ]
+        },
+        "verificationStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+              "code": "confirmed",
+              "display": "Confirmed"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "271737000",
+              "display": "Anemia"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        },
+        "onsetDateTime": "2020-06-13"
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Condition/00000000-7108-41da-877a-000000000d25"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-ec87-4de4-8274-00000000aef0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectiveDateTime": "2021-12-28T23:44:30+00:00",
+        "valueQuantity": {
+          "value": 139,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-ec87-4de4-8274-00000000aef0"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-51f3-443f-a9a0-000000001c3b",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectiveDateTime": "2025-03-18T19:41:27+00:00",
+        "valueQuantity": {
+          "value": 133,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-51f3-443f-a9a0-000000001c3b"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "00000000-120c-4452-a0c4-00000000cb26",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "laboratory",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        },
+        "effectiveDateTime": "2020-04-20T19:06:54+00:00",
+        "valueQuantity": {
+          "value": 138,
+          "unit": "mmol/L",
+          "system": "http://unitsofmeasure.org",
+          "code": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Observation/00000000-120c-4452-a0c4-00000000cb26"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "00000000-40b9-4ee9-b7a3-0000000080ed",
+        "status": "triaged",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "EMER",
+          "display": "emergency"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "305351004",
+                "display": "Admission to emergency department"
+              }
+            ],
+            "text": "Admission to emergency department"
+          }
+        ],
+        "period": {
+          "start": "2020-11-24T08:51:33+00:00"
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/00000000-40b9-4ee9-b7a3-0000000080ed"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "00000000-0305-4344-8460-00000000466a",
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "OBSENC",
+          "display": "observation encounter"
+        },
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://snomed.info/sct",
+                "code": "185349003",
+                "display": "Encounter for check up"
+              }
+            ],
+            "text": "Encounter for check up"
+          }
+        ],
+        "period": {
+          "start": "2024-02-07T22:48:55+00:00",
+          "end": "2025-09-01T11:05:00+00:00"
+        },
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "Encounter/00000000-0305-4344-8460-00000000466a"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "id": "00000000-8a45-40e5-a261-000000006ccd",
+        "status": "appended",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "RAD",
+                "display": "Radiology"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "36643-5",
+              "display": "Chest X-ray 2 views"
+            }
+          ],
+          "text": "Chest X-ray 2 views"
+        },
+        "effectiveDateTime": "2020-08-09T19:33:19+00:00",
+        "subject": {
+          "reference": "Patient/00000000-3c55-413d-9203-00000000dd00"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "url": "DiagnosticReport/00000000-8a45-40e5-a261-000000006ccd"
+      }
+    }
+  ]
+}
