@@ -3,9 +3,10 @@
 This project needs a running **FHIR server** with a **database** behind it. Everything runs locally in Docker; no real patient data is involved.
 
 ```
- TypeScript scripts (scripts/)
-        │  HTTP (FHIR REST API, JSON)
-        ▼
+ Web app (web/, Vite :5173) ──/fhir proxy──┐
+ TypeScript scripts (scripts/) ────────────┤
+        │  HTTP (FHIR REST API, JSON)      │
+        ▼  ◄───────────────────────────────┘
  HAPI FHIR server  ── Docker container, port 8080 inside
         │  JDBC
         ▼
@@ -114,7 +115,7 @@ FHIR_URL=http://127.0.0.1:8090/fhir bun scripts/summary.ts <patient-id>
 curl -s http://127.0.0.1:8090/fhir/metadata | jq '.software'
 # → { "name": "HAPI FHIR Server", ... }
 ```
-Web UI: open `http://127.0.0.1:8090/` in a browser.
+HAPI's own built-in test UI is at `http://127.0.0.1:8090/` (not the project's web app; see section 5).
 
 ### ⚠️ Port and `localhost` gotcha (learned the hard way)
 A local **Node dev server was also listening on 8080** (IPv6 `localhost`). On macOS `localhost` resolves to `::1` first, so requests went to Node and returned a bare `404` with `Keep-Alive: timeout=5` headers.
@@ -156,7 +157,37 @@ curl -i -X POST http://127.0.0.1:8090/fhir \
 
 ---
 
-## 5. Day-to-day commands
+## 5. Web UI
+
+A React + TypeScript patient viewer in `web/`, served by the Vite dev server. There is no backend.
+
+### Start
+```bash
+cd web && bun install            # first time only
+bun run web                      # from the repo root; same as: cd web && bun run dev
+```
+Open `http://localhost:5173`.
+
+### How it reaches the FHIR server
+Vite's dev proxy (`web/vite.config.ts`) forwards every `/fhir/*` request to the origin of `FHIR_URL` (default `http://127.0.0.1:8080/fhir`). The browser only talks to Vite, so HAPI needs no CORS setup.
+
+For the 8090 setup used in this document:
+```bash
+FHIR_URL=http://127.0.0.1:8090/fhir bun run web
+```
+`FHIR_URL` is read when the dev server starts, so restart it after changing the variable.
+
+Check the proxy: `curl -s http://localhost:5173/fhir/metadata | jq .software.name` → `"HAPI FHIR Server"`.
+
+### What it shows
+- Patient list: name, sex, birth date and ID. Click a row to open the patient.
+- Patient page (`?patient=<id>`): a one-line patient summary and demographics, then one collapsible section per resource type, each with a one-line summary, a table of the main fields and a raw JSON switch.
+
+The data layer rejects responses without the `X-Powered-By: HAPI` header, so if another app answers on the port you get a clear error instead of broken pages.
+
+---
+
+## 6. Day-to-day commands
 
 | Task | Command |
 |---|---|
@@ -168,10 +199,11 @@ curl -i -X POST http://127.0.0.1:8090/fhir \
 | Count patients | `curl -s "http://127.0.0.1:8090/fhir/Patient?_summary=count" \| jq .total` |
 | Whole patient record | `curl -s "http://127.0.0.1:8090/fhir/Patient/$ID/\$everything"` |
 | Run summary client | `bun scripts/summary.ts <patient-id>` |
+| Run web UI | `bun run web` (http://localhost:5173) |
 
 ---
 
-## 6. Troubleshooting
+## 7. Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -181,3 +213,4 @@ curl -i -X POST http://127.0.0.1:8090/fhir \
 | `jq: parse error: Invalid numeric literal` | Response was HTML (e.g. literal `<id>` in URL) | Substitute a real ID; inspect with `\| head -c 500` |
 | `Top-level await is currently not supported with the "cjs" output format` | Project is CommonJS | `bun pm pkg set type=module` |
 | Server unreachable right after start | HAPI still booting | Wait ~1 min, watch `docker logs -f hapi` |
+| Web UI shows a "not a HAPI server" or proxy error | `FHIR_URL` points at the wrong port, or HAPI is down | Check `FHIR_URL` and `docker ps`, then restart `bun run web` |

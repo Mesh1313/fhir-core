@@ -57,8 +57,8 @@ A web interface to view a patient and all of their data, with a short summary fo
 **Done when:** every section has a one-line summary above its table.
 
 ### Phase 5: Final touches and docs
-- [ ] Add a "Web UI" section to INFRASTRUCTURE.md (`cd web && bun run dev`, port 5173, proxy).
-- [ ] Optional root script: `"web": "bun --cwd web run dev"`.
+- [x] Add a "Web UI" section to INFRASTRUCTURE.md (`cd web && bun run dev`, port 5173, proxy).
+- [x] Optional root script: `"web": "bun --cwd=web run dev"`.
 
 ## Notes from the data
 - Resource types in the seeded data: Patient, Organization, Practitioner, PractitionerRole, Observation, Condition, Encounter, DiagnosticReport, AllergyIntolerance, MedicationStatement. There is no MedicationRequest. Not every patient has allergies or medications.

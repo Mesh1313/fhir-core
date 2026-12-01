@@ -34,6 +34,7 @@ bun run seed
 cd web
 bun install
 bun run dev          # http://localhost:5173
+# (or, from the repo root after the install: bun run web)
 ```
 
 Everything defaults to `http://127.0.0.1:8080/fhir`. If the server runs elsewhere, set `FHIR_URL` (it includes the `/fhir` path):
@@ -66,9 +67,10 @@ Use `127.0.0.1` rather than `localhost`, and make sure nothing else uses the por
 | List patient ids | `curl -s "http://127.0.0.1:8080/fhir/Patient?_count=100" \| jq -r '.entry[].resource.id'` |
 | Whole patient record | `curl -s "http://127.0.0.1:8080/fhir/Patient/$ID/\$everything"` |
 | Text summary | `bun scripts/summary.ts $ID` |
+| Run the web app | `bun run web` |
 | Type-check the web app | `cd web && bunx tsc -b` |
 | Lint the web app | `cd web && bun run lint` |
 
 ## Status
 
-The web app is in progress. The server setup, test data, data layer, UI and summaries (phases 0 to 4) are done: a patient list, and a patient page with a one-line patient summary, then one section per resource type with a one-line summary, a table and the raw JSON of each resource. Final touches and docs (phase 5) are next. See [IMPLEMENTATION.md](IMPLEMENTATION.md).
+All planned phases (0 to 5) are done: server setup, test data, data layer, UI, summaries, and docs. The web app has a patient list, and a patient page with a one-line patient summary, then one section per resource type with a one-line summary, a table and the raw JSON of each resource. See [IMPLEMENTATION.md](IMPLEMENTATION.md) and the "Web UI" section of [INFRASTRUCTURE.md](INFRASTRUCTURE.md).
